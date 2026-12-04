@@ -3,22 +3,17 @@ from itertools import combinations
 
 grid = stdin.readlines()
 xs = []
-for line in grid:
-    x = []
-    for i, n in enumerate(line):
-        if n == "#":
-            x.append(i)
-    xs.append(list(combinations(x, 2)))
-
-print(xs)
+for i, x in enumerate(grid):
+    for j, y in enumerate(x):
+        if y == "#":
+            xs.append((i, j))
+pairs = list(combinations(xs, 2))
+xset = set(xs)
 
 tot = 0
-for i, x in enumerate(xs):
-    for p in x:
-        dx = i + p[1] - p[0]
-        if dx >= len(xs):
-            continue
-        tot += p in xs[dx]
-
+for a, b in pairs:
+    dx = b[0] - a[0]
+    dy = b[1] - a[1]
+    tot += (a[0] - dy, a[1] + dx) in xset and (b[0] - dy, b[1] + dx) in xset
+    tot += (a[0] + dy, a[1] - dx) in xset and (b[0] + dy, b[1] - dx) in xset
 print(tot)
-
