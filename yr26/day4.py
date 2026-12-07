@@ -1,6 +1,7 @@
 from sys import stdin
 
-xs = [x.strip() for x in stdin.readlines()]
+xs: list[str] = [x.strip() for x in stdin.readlines()]
+xs2 = "".join(xs)
 
 
 def check(sx: set):
@@ -9,9 +10,8 @@ def check(sx: set):
 
 
 tot = 0
-for x in xs:
+for x in [xs2]:
     for i, _ in enumerate(x, start=1):
-        sx = set(x[::i])
         if all(check(set(x[l::i])) for l in range(i)):
             tot += i
             break
